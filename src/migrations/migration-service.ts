@@ -17,7 +17,7 @@ class MigrationService {
   private static instance?: MigrationService;
 
   private migrations: Migration[] = [];
-  private state: Memento = workspace.getConfiguration();
+  private state: Memento = workspace.getConfiguration() as any;
 
   private constructor() {}
 
@@ -49,7 +49,7 @@ class MigrationService {
       });
     } catch (err) {
       // tslint:disable-next-line: no-unsafe-any
-      error = err;
+      error = err instanceof Error ? err : new Error(String(err));
     }
 
     cb(error, { migrated });

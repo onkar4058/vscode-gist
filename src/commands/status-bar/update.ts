@@ -1,13 +1,14 @@
-import { StatusBarAlignment, window } from 'vscode';
+import { StatusBarAlignment, window, workspace } from 'vscode';
 
-import { ProfileCommands, StatusBarCommands } from '../extension-commands';
+import { StatusBarCommands } from '../extension-commands';
+import { GISTS_BASE_URL } from '../../constants';
 
 const update: CommandInitializer = (
   _config: Configuration,
   services: Services,
   _utils: Utils
 ): [Command, CommandFn] => {
-  const { logger, profiles } = services;
+  const { gists, logger } = services;
 
   const statusBar = window.createStatusBarItem(StatusBarAlignment.Left);
   statusBar.show();
@@ -16,13 +17,19 @@ const update: CommandInitializer = (
 
   const commandFn = (): void => {
     try {
-      const activeProfile = profiles.get();
-      statusBar.text = `GIST ${
-        activeProfile ? `[${activeProfile.name}]` : '[Create Profile]'
-      }`;
-      statusBar.command = activeProfile
-        ? ProfileCommands.Select
-        : ProfileCommands.Create;
+      const config = workspace.getConfiguration('gist');
+      const token = config.get<string>('githubToken', '');
+      const hasToken = !!token;
+
+      if (hasToken) {
+        gists.configure({ key: token, url: GISTS_BASE_URL });
+      }
+
+      statusBar.text = `GIST ${hasToken ? '[✓]' : '[!]'}`;
+      statusBar.tooltip = hasToken
+        ? 'GitHub token configured'
+        : 'Configure GitHub token in settings (gist.githubToken)';
+      statusBar.command = undefined;
 
       logger.debug('Status Bar Updated');
     } catch (err) {

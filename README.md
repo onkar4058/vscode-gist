@@ -1,16 +1,16 @@
-# Gist Extension
+# Gists Manager
 
-[![Marketplace Version](https://vsmarketplacebadge.apphb.com/version-short/kenhowardpdx.vscode-gist.svg)](https://marketplace.visualstudio.com/items?itemName=kenhowardpdx.vscode-gist)
-[![Build Status](https://travis-ci.org/kenhowardpdx/vscode-gist.svg?branch=master)](https://travis-ci.org/kenhowardpdx/vscode-gist)
+[![Marketplace Version](https://vsmarketplacebadge.apphb.com/version-short/onkar-singh.gists-manager.png)](https://marketplace.visualstudio.com/items?itemName=onkar-singh.gists-manager)
+[![Build Status](https://travis-ci.org/onkar-singh/gists-manager.png?branch=master)](https://travis-ci.org/onkar-singh/gists-manager)
 
-[![Installs](https://vsmarketplacebadge.apphb.com/installs/kenhowardpdx.vscode-gist.svg)](https://marketplace.visualstudio.com/items?itemName=kenhowardpdx.vscode-gist) [![Coverage Status](https://coveralls.io/repos/github/kenhowardpdx/vscode-gist/badge.svg?branch=master)](https://coveralls.io/github/kenhowardpdx/vscode-gist?branch=master)
+[![Installs](https://vsmarketplacebadge.apphb.com/installs/onkar-singh.gists-manager.png)](https://marketplace.visualstudio.com/items?itemName=onkar-singh.gists-manager) [![Coverage Status](https://coveralls.io/repos/github/onkar-singh/gists-manager/badge.png?branch=master)](https://coveralls.io/github/onkar-singh/gists-manager?branch=master)
 
 Access your GitHub Gists within Visual Studio Code. You can add, edit, and delete public and private gists.
 
 ## Installation
 
 Press <kbd>F1</kbd> and narrow down the list commands by typing `extension`. Pick `Extensions: Install Extensions`.
-Select the `Gist Extension` extension from the list.
+Select the `Gists Manager` extension from the list.
 
 ## GitHub Profiles
 
@@ -111,13 +111,9 @@ Here is a list of commands and their mapped keyboard shortcuts
 
 ## Show Your Support
 
-If you'd like to support Gist, please consider the following &mdash; feel free to choose more than one. &#x1F609;
-- [Become a Sponsor](https://www.patreon.com/kenhowardpdx "Become a sponsor on Patreon") &mdash; see [backers](https://github.com/kenhowardpdx/vscode-gist/blob/master/BACKERS.md)
-- [Donations via PayPal](https://www.paypal.me/kenhowardpdx "One-time donations via PayPal")
-- [Donations via Cash App](https://cash.me/$kenhowardpdx "One-time donations via Cash App")
-- [Write a Review](https://marketplace.visualstudio.com/items?itemName=kenhowardpdx.vscode-gist#review-details "Write a review")
-- [Star or Fork me on GitHub](https://github.com/kenhowardpdx/vscode-gist "Star or fork me on GitHub")
-- [Follow me on Twitter](https://twitter.com/kenhowardpdx "Follow me on Twitter")
+If you'd like to support Gists Manager, please consider the following:
+- [Write a Review](https://marketplace.visualstudio.com/items?itemName=onkar-singh.gists-manager#review-details "Write a review")
+- [Star or Fork me on GitHub](https://github.com/onkar-singh/gists-manager "Star or fork me on GitHub")
 
 ## Maintainer
-vscode-gist is maintained by [Ken Howard](https://github.com/kenhowardpdx).
+Gists Manager is maintained by [Onkar Singh](https://github.com/onkar-singh).

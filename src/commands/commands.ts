@@ -3,7 +3,6 @@ import { commands, Disposable } from 'vscode';
 import * as utils from '../utils';
 
 import * as gists from './gists';
-import * as profiles from './profiles';
 import * as status from './status-bar';
 
 const commandInitializers: CommandInitializer[] = [
@@ -18,8 +17,6 @@ const commandInitializers: CommandInitializer[] = [
   gists.openFavorite,
   gists.openInBrowser,
   gists.updateAccessKey,
-  profiles.create,
-  profiles.select,
   status.update
 ];
 

@@ -24,6 +24,14 @@ const create: CommandInitializer = (
       const content = editor.document.getText(
         selection.isEmpty ? undefined : selection
       );
+
+      // Validate content is not empty
+      if (!content || content.trim().length === 0) {
+        throw new Error(
+          'Cannot create gist from empty content. Please add some text to the file or select text.'
+        );
+      }
+
       const tmpFilename = utils.files.getFileName(editor.document);
       const filename =
         (await utils.input.prompt('Enter filename', tmpFilename)) ||

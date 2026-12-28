@@ -12,13 +12,8 @@ enum GistCommands {
   UpdateAccessKey = 'extension.gist.updateAccessKey'
 }
 
-enum ProfileCommands {
-  Create = 'extension.profile.create',
-  Select = 'extension.profile.select'
-}
-
 enum StatusBarCommands {
   Update = 'extension.status.update'
 }
 
-export { GistCommands, ProfileCommands, StatusBarCommands };
+export { GistCommands, StatusBarCommands };

@@ -38,6 +38,8 @@ const open: CommandInitializer = (
           `Could Not Open Gist ${gistName}`,
           `Reason: ${error.message}`
         );
+      } else if (error && error.message === 'Please configure your GitHub token first') {
+        utils.notify.error('Authentication Required', 'Please configure your GitHub token first');
       } else {
         utils.notify.error('Unable To Open Gists', error.message);
       }

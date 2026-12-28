@@ -20,7 +20,7 @@ export const up = (
     }
   } catch (err) {
     // tslint:disable-next-line: no-unsafe-any
-    error = err ? err : new Error('unknown migration error');
+    error = err instanceof Error ? err : new Error('unknown migration error');
   }
 
   cb(error);

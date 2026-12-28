@@ -1,5 +1,4 @@
 import { Octokit, RestEndpointMethodTypes } from '@octokit/rest';
-import * as https from 'https';
 
 import { GISTS_BASE_URL } from '../constants';
 
@@ -24,13 +23,10 @@ class GistsService {
 
   public configure(options: {
     key?: string;
-    rejectUnauthorized?: boolean;
     url?: string;
   }): void {
-    const url = options.url || 'https://api.github.com';
-    const rejectUnauthorized = options.rejectUnauthorized || true;
-    const agent = new https.Agent({ rejectUnauthorized });
-    const config = { baseUrl: url, agent };
+    const url = options.url || GISTS_BASE_URL;
+    const config = { baseUrl: url };
     this.options = config || this.options;
     this.octokit = new Octokit({ auth: options.key, ...this.options });
   }

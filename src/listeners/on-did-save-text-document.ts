@@ -1,6 +1,12 @@
-import { window } from 'vscode';
+import { window, workspace } from 'vscode';
 
 import { getListener, Listeners } from './extension-listeners';
+
+const getToken = (): string | undefined => {
+  const config = workspace.getConfiguration('gist');
+  const token = config.get<string>('githubToken', '');
+  return token || undefined;
+};
 
 const onDidSaveTextDocument: ListenerInitializer = (
   _config: Configuration,
@@ -13,6 +19,12 @@ const onDidSaveTextDocument: ListenerInitializer = (
   const listenerFn = async (doc: GistTextDocument): Promise<void> => {
     let file = '';
     try {
+      // Ensure token is configured before saving
+      const token = getToken();
+      if (token) {
+        gists.configure({ key: token, url: 'https://api.github.com' });
+      }
+
       const editor = window.activeTextEditor;
       const { id, filename, content } = utils.files.extractTextDocumentDetails(
         doc,
@@ -34,6 +46,8 @@ const onDidSaveTextDocument: ListenerInitializer = (
           `Could Not Save ${file}`,
           `Reason: ${error.message}`
         );
+      } else if (error && error.message === 'Please configure your GitHub token first') {
+        utils.notify.error('Authentication Required', 'Please configure your GitHub token first');
       }
     }
   };

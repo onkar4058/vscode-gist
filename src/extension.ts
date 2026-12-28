@@ -14,7 +14,6 @@ import * as gists from './gists';
 import { init as initListeners } from './listeners';
 import { Levels, logger } from './logger';
 import { extensionMigrations, migrations } from './migrations';
-import { profiles } from './profiles';
 
 const disposables: { commands: Disposable[]; listeners: Disposable[] } = {
   commands: [],
@@ -23,7 +22,7 @@ const disposables: { commands: Disposable[]; listeners: Disposable[] } = {
 
 export function activate(context: ExtensionContext): void {
   logger.setLevel(DEBUG ? Levels.DEBUG : Levels.ERROR);
-  logger.setOutput(window.createOutputChannel('Gist'));
+  logger.setOutput(window.createOutputChannel('Gists Manager'));
 
   logger.debug('extension activated');
 
@@ -31,22 +30,26 @@ export function activate(context: ExtensionContext): void {
     migrations: extensionMigrations,
     state: context.globalState
   });
-  profiles.configure({ state: context.globalState });
 
   const config = workspace.getConfiguration('gist');
+  const token = config.get<string>('githubToken', '');
   const extension = extensions.getExtension(EXTENSION_ID) as Extension;
   const previousVersion = context.globalState.get('version');
   const currentVersion = extension.packageJSON.version;
 
+  // Configure GitHub API with token immediately
+  if (token) {
+    gists.configure({ key: token, url: 'https://api.github.com' });
+    logger.debug('GitHub API configured with token');
+  }
+
   const extCommands = initCommands(config, {
     gists,
-    logger,
-    profiles
+    logger
   });
   const extListeners = initListeners(config, {
     gists,
-    logger,
-    profiles
+    logger
   });
 
   disposables.commands = extCommands.commands;

@@ -1,38 +1,25 @@
+import { GISTS_BASE_URL } from '../../constants';
 import { GistCommands } from '../extension-commands';
+import { workspace } from 'vscode';
 
 const updateAccessKey: CommandInitializer = (
-  config: Configuration,
+  _config: Configuration,
   services: Services,
   utils: Utils
 ): [Command, CommandFn] => {
-  const { gists, logger, profiles } = services;
+  const { gists, logger } = services;
 
   const command = GistCommands.UpdateAccessKey;
 
   const commandFn = (): void => {
     try {
-      const profile = profiles.get();
-      if (profile) {
-        let optionOverride: GistServiceOptions = {};
-        const profileOptionOverride = config.get<{
-          [profile: string]: GistServiceOptions;
-        }>('profileOptions');
-
-        if (
-          profileOptionOverride &&
-          Object.keys(profileOptionOverride).length > 0 &&
-          profileOptionOverride[profile.name]
-        ) {
-          optionOverride = { ...profileOptionOverride[profile.name] };
-        }
-        const key = optionOverride.key || profile.key;
-        const url = optionOverride.url || profile.url;
-        const rejectUnauthorized = optionOverride.rejectUnauthorized || true;
-        gists.configure({ key, url, rejectUnauthorized });
+      const config = workspace.getConfiguration('gist');
+      const token = config.get<string>('githubToken', '');
+      if (token) {
+        gists.configure({ key: token, url: GISTS_BASE_URL });
       } else {
         gists.configure({
           key: undefined,
-          rejectUnauthorized: undefined,
           url: undefined
         });
       }

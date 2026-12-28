@@ -12,7 +12,7 @@ const init = (
   services: Services,
   initializers: ListenerInitializer[] = listenerInitializers
 ): { listenerCount: number; listeners: Disposable[] } => {
-  const { logger } = services;
+  const { gists, logger } = services;
 
   const registerListener = (listenerInit: ListenerInitializer): Disposable => {
     const [listenerIndex, listenerFn] = listenerInit(config, services, utils);

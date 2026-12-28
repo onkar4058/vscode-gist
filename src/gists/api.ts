@@ -1,8 +1,14 @@
-import { env } from 'vscode';
+import { env, workspace } from 'vscode';
 
 import { GISTS_BASE_URL, GISTS_PER_PAGE } from '../constants';
 
 import { gists } from './gists-service';
+
+const getToken = (): string | undefined => {
+  const config = workspace.getConfiguration('gist');
+  const token = config.get<string>('githubToken', '');
+  return token || undefined;
+};
 
 interface GistFile {
   content: string;
@@ -84,6 +90,12 @@ const getGist = async (id: string): Promise<Gist> => {
  */
 const getGists = async (starred = false): Promise<Gist[]> => {
   try {
+    // Ensure token is configured before fetching
+    const token = getToken();
+    if (token) {
+      gists.configure({ key: token, url: GISTS_BASE_URL });
+    }
+
     const results = await gists[starred ? 'listStarred' : 'list']({
       per_page: GISTS_PER_PAGE
     });
@@ -92,7 +104,14 @@ const getGists = async (starred = false): Promise<Gist[]> => {
     // tslint:disable-next-line:no-any
     return formatGists(results.data as any);
   } catch (err) {
-    throw prepareError(err as Error);
+    const error = err as Error;
+    if (error.message === 'Bad credentials' || error.message === 'Requires authentication') {
+      throw new Error('Please configure your GitHub token first');
+    }
+    if (error.message === 'Not Found') {
+      throw new Error('Please configure your GitHub token first');
+    }
+    throw prepareError(error);
   }
 };
 
